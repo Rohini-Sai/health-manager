@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Wellnest — Personal Health Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+    <header class="auth-header">
+        <div class="brand-mark">
+            <span>✚</span>
+            <span>WELLNEST</span>
+        </div>
+        <div class="brand-tagline">{% block tagline %}YOUR PERSONAL WELLNESS COMPANION{% endblock %}</div>
+    </header>
+
+    <main class="auth-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="auth-footer">
+        WATER &nbsp;•&nbsp; SLEEP &nbsp;•&nbsp; MOVEMENT &nbsp;•&nbsp; WELLNESS
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

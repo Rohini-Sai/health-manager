@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Step Counter — Wellnest{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Step Counter</h1>
+    <p class="page-subtitle">Add the steps you have counted. Your total is saved by date and account.</p>
+</header>
+
+<section class="step-panel" style="margin-top:0;">
+    <div class="step-panel-left">
+        <div class="step-kicker">👟 &nbsp;DAILY STEP COUNTER</div>
+        <div class="step-count" id="stepValue">{{ "{:,}".format(today_steps) }}</div>
+        <div class="step-caption">steps recorded today</div>
+        <div class="step-controls">
+            <input type="number" id="stepAddInput" min="1" max="100000" placeholder="Steps to add">
+            <button type="button" class="btn btn-primary" id="stepAddBtn">＋ Add Steps</button>
+            <button type="button" class="btn btn-soft" id="stepPlus500Btn">+500</button>
+        </div>
+    </div>
+    <div class="walker-box">
+        <canvas id="walkerCanvas"></canvas>
+    </div>
+</section>
+
+<div class="btn-row" style="margin-top:16px;">
+    <button type="button" class="btn btn-danger" id="stepResetBtn">Reset Today's Count</button>
+</div>
+
+<section class="card chart-card">
+    <h2>YOUR LAST 7 DAYS</h2>
+    <p class="page-subtitle" style="margin:-6px 0 14px;">A simple view of the steps you recorded each day.</p>
+    <canvas id="weeklyStepsCanvas" data-steps='{{ weekly_steps | tojson }}'></canvas>
+</section>
+{% endblock %}

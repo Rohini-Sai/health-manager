@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Health Reports — Wellnest{% endblock %}
+
+{% block content %}
+<header class="page-header-row">
+    <div>
+        <h1>Health Reports</h1>
+        <p class="page-subtitle">A summary of the records you have entered.</p>
+    </div>
+    <div class="btn-row">
+        <a href="{{ url_for('health_reports') }}" class="btn btn-primary btn-sm">Refresh Report</a>
+        <a href="{{ url_for('export_health_report') }}" class="btn btn-soft btn-sm">Export CSV</a>
+    </div>
+</header>
+
+<section class="card">
+    <h2>Overview</h2>
+    <div class="report-rows">
+        {% for title, value in summary_items %}
+            <div class="report-row">
+                <span>{{ title }}</span>
+                <strong>{{ value }}</strong>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="card">
+    <h2>Recent Activity</h2>
+    {% if recent_activities %}
+        <div class="log-list">
+            {% for item in recent_activities %}
+                <div class="log-item">
+                    <div class="log-title">✦ &nbsp;{{ item.activity_name }} — {{ item.duration_minutes }} min</div>
+                    <div class="log-time">{{ item.logged_at }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No activity records yet.</div>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Recent Sleep Records</h2>
+    {% if recent_sleep %}
+        <div class="log-list">
+            {% for item in recent_sleep %}
+                <div class="log-item">
+                    <div class="log-title">☾ &nbsp;{{ item.duration_minutes | duration }}</div>
+                    <div class="log-time">{{ item.logged_at }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No sleep records yet.</div>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Food Entries Today</h2>
+    {% if food_today %}
+        <div class="log-list">
+            {% for item in food_today %}
+                <div class="log-item">
+                    <div class="log-title">
+                        <span class="badge badge-meal">{{ item.meal_type }}</span>
+                        {{ item.food_name }}
+                    </div>
+                    <div class="log-time">{{ item.logged_at }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No food entries today.</div>
+    {% endif %}
+</section>
+{% endblock %}

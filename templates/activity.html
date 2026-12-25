@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Activity Tracker — Wellnest{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Activity Tracker</h1>
+    <p class="page-subtitle">Record your daily physical activities.</p>
+</header>
+
+<section class="card">
+    <h2>Add Activity</h2>
+    <form method="post" action="{{ url_for('activity_tracker') }}" class="tracker-form-narrow">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="activity_name">Activity</label>
+            <input id="activity_name" name="activity_name" type="text" placeholder="Activity (e.g. Walking, Cycling)" required>
+        </div>
+        <div class="field">
+            <label for="duration_minutes">Duration (minutes)</label>
+            <input id="duration_minutes" name="duration_minutes" type="number" min="1" max="1440" placeholder="Duration in minutes" required>
+        </div>
+        <div class="field">
+            <label for="notes">Notes (optional)</label>
+            <input id="notes" name="notes" type="text" placeholder="Notes (optional)">
+        </div>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Save Activity</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Today's Activity</h2>
+    <div class="highlight-total highlight-total-green">Total recorded: {{ total }} minutes</div>
+
+    <h3 style="margin:8px 0 12px;font-size:15px;color:#294B35;">Activity History (Latest 20)</h3>
+    {% if history %}
+        <div class="log-list">
+            {% for item in history %}
+                <div class="log-item">
+                    <div class="log-main">
+                        <div class="log-title">✦ &nbsp;{{ item.activity_name }} — {{ item.duration_minutes }} minutes</div>
+                        {% if item.notes %}
+                            <div class="log-meta">{{ item.notes }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="log-time">{{ item.logged_at }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No activities recorded yet.</div>
+    {% endif %}
+</section>
+{% endblock %}

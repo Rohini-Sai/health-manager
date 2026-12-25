@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Water Tracker — Wellnest{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Water Tracker</h1>
+    <p class="page-subtitle">Record your daily water intake.</p>
+</header>
+
+<section class="card">
+    <h2>Add Water Intake</h2>
+    <form method="post" action="{{ url_for('water_tracker') }}" class="tracker-form-narrow">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="amount_ml">Amount (ml)</label>
+            <input id="amount_ml" name="amount_ml" type="number" min="1" max="5000" placeholder="Amount in ml (e.g. 250)" required>
+        </div>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Add Water</button>
+        </div>
+    </form>
+
+    <div class="btn-row" style="margin-top:12px;">
+        <form method="post" action="{{ url_for('water_tracker') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="amount_ml" value="250">
+            <button type="submit" class="btn btn-secondary btn-sm">+250 ml</button>
+        </form>
+        <form method="post" action="{{ url_for('water_tracker') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="amount_ml" value="500">
+            <button type="submit" class="btn btn-secondary btn-sm">+500 ml</button>
+        </form>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Today's Water Records</h2>
+    <div class="highlight-total">Total recorded: {{ "{:,}".format(total) }} ml</div>
+
+    {% if logs %}
+        <div class="log-list">
+            {% for log in logs %}
+                <div class="log-item">
+                    <div class="log-title">💧 &nbsp;{{ log.amount_ml }} ml</div>
+                    <div class="log-time">{{ log.logged_at }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No water records added today.</div>
+    {% endif %}
+</section>
+{% endblock %}

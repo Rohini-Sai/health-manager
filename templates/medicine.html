@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Medicine Reminder — Wellnest{% endblock %}
+
+{% block content %}
+<header class="page-header-row">
+    <div>
+        <h1>Medicine Reminder</h1>
+        <p class="page-subtitle">Save reminders using the instructions given by your healthcare professional.</p>
+    </div>
+    <button type="button" class="btn btn-outline btn-sm" id="enableBrowserNotifyBtn">Enable Browser Alerts</button>
+</header>
+
+<section class="card">
+    <h2>Add a Reminder</h2>
+    <form method="post" action="{{ url_for('medicine') }}" class="tracker-form-narrow">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="medicine_name">Medicine Name</label>
+            <input id="medicine_name" name="medicine_name" type="text" placeholder="Medicine name" required>
+        </div>
+        <div class="field">
+            <label for="dosage_text">Dosage Instructions (optional)</label>
+            <input id="dosage_text" name="dosage_text" type="text" placeholder="Dosage instructions (optional)">
+        </div>
+        <div class="field">
+            <label for="reminder_at">Date &amp; Time</label>
+            <input id="reminder_at" name="reminder_at" type="datetime-local" value="{{ default_time }}" required>
+        </div>
+        <div class="field">
+            <label for="notes">Notes (optional)</label>
+            <input id="notes" name="notes" type="text" placeholder="Notes (optional)">
+        </div>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Save Reminder</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Saved Reminders</h2>
+    {% if history %}
+        <div class="log-list">
+            {% for item in history %}
+                <div class="log-item">
+                    <div class="log-main">
+                        <div class="log-title">💊 &nbsp;{{ item.medicine_name }}</div>
+                        <div class="log-meta">Scheduled: {{ item.reminder_at }}</div>
+                        {% if item.dosage_text %}
+                            <div class="log-meta">Instructions: {{ item.dosage_text }}</div>
+                        {% endif %}
+                        {% if item.notes %}
+                            <div class="log-meta">Notes: {{ item.notes }}</div>
+                        {% endif %}
+                    </div>
+                    <div>
+                        {% if item.notified %}
+                            <span class="badge badge-delivered">Reminder delivered</span>
+                        {% else %}
+                            <span class="badge badge-pending">Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No reminders saved yet.</div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Food Journal — Wellnest{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Food Journal</h1>
+    <p class="page-subtitle">Keep a simple record of your meals and food entries.</p>
+</header>
+
+<section class="card">
+    <h2>Add Food Entry</h2>
+    <form method="post" action="{{ url_for('food_journal') }}" class="tracker-form-narrow">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="food_name">Food Name</label>
+            <input id="food_name" name="food_name" type="text" placeholder="Food name (e.g. Idli)" required>
+        </div>
+        <div class="field">
+            <label for="meal_type">Meal Type</label>
+            <select id="meal_type" name="meal_type">
+                {% for meal in meal_types %}
+                    <option value="{{ meal }}">{{ meal }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="notes">Notes (optional)</label>
+            <input id="notes" name="notes" type="text" placeholder="Notes (optional)">
+        </div>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Save Food Entry</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Today's Food Entries</h2>
+    <div class="highlight-total">Entries recorded today: {{ today_count }}</div>
+
+    <h3 style="margin:8px 0 12px;font-size:15px;color:#294B35;">Food History (Latest 30)</h3>
+    {% if history %}
+        <div class="log-list">
+            {% for item in history %}
+                <div class="log-item">
+                    <div class="log-main">
+                        <div class="log-title">
+                            <span class="badge badge-meal">{{ item.meal_type }}</span>
+                            {{ item.food_name }}
+                        </div>
+                        {% if item.notes %}
+                            <div class="log-meta">{{ item.notes }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="log-time">{{ item.logged_at }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No food entries recorded yet.</div>
+    {% endif %}
+</section>
+{% endblock %}

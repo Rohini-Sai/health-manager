@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Wellnest{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Good to see you, {{ current_user.full_name }}!</h1>
+    <p class="page-subtitle">A little care every day goes a long way.</p>
+    <div class="page-date">▦ &nbsp;{{ current_date }}</div>
+</header>
+
+<!-- Animated Health in Motion Banner -->
+<section class="motion-banner" aria-label="Health in motion animation">
+    <canvas id="healthMotionCanvas"></canvas>
+</section>
+
+<!-- Nature Photo Welcome Banner -->
+<section class="hero-banner">
+    <div class="hero-text">
+        <span class="eyebrow">Your Wellness Space</span>
+        <h2>Healthy habits, one day at a time.</h2>
+        <p>Keep your daily records organised in one place.</p>
+        <a href="{{ url_for('health_reports') }}" class="btn btn-primary btn-sm">View Health Reports &nbsp;→</a>
+    </div>
+    <div class="hero-image-wrap">
+        <img src="{{ url_for('media_asset', filename='wellness_banner.png') }}" alt="Fresh glass of water, green apple, and berries beside a sunny window">
+    </div>
+</section>
+
+<!-- Today's Overview -->
+<h2 class="section-label">Today's Overview</h2>
+<section class="metrics-grid">
+    <a href="{{ url_for('water_tracker') }}" class="metric-card metric-water">
+        <div>
+            <div class="metric-top">
+                <span class="metric-icon">💧</span>
+                <span class="metric-label">WATER TODAY</span>
+            </div>
+            <div class="metric-value">{{ "{:,}".format(water_total) }} ml</div>
+            <div class="metric-sub">Recorded intake</div>
+        </div>
+        <div class="metric-bar"></div>
+    </a>
+
+    <a href="{{ url_for('sleep_tracker') }}" class="metric-card metric-sleep">
+        <div>
+            <div class="metric-top">
+                <span class="metric-icon">☾</span>
+                <span class="metric-label">SLEEP TODAY</span>
+            </div>
+            <div class="metric-value">{{ sleep_minutes | duration if sleep_minutes else "Not recorded" }}</div>
+            <div class="metric-sub">Recorded duration</div>
+        </div>
+        <div class="metric-bar"></div>
+    </a>
+
+    <a href="{{ url_for('activity_tracker') }}" class="metric-card metric-activity">
+        <div>
+            <div class="metric-top">
+                <span class="metric-icon">✦</span>
+                <span class="metric-label">ACTIVITY TODAY</span>
+            </div>
+            <div class="metric-value">{{ activity_minutes }} min</div>
+            <div class="metric-sub">Recorded activity</div>
+        </div>
+        <div class="metric-bar"></div>
+    </a>
+
+    <a href="{{ url_for('food_journal') }}" class="metric-card metric-food">
+        <div>
+            <div class="metric-top">
+                <span class="metric-icon">♧</span>
+                <span class="metric-label">MEALS TODAY</span>
+            </div>
+            <div class="metric-value">{{ food_count }}</div>
+            <div class="metric-sub">Food journal entries</div>
+        </div>
+        <div class="metric-bar"></div>
+    </a>
+</section>
+
+<!-- Quick Actions -->
+<h2 class="section-heading">⚡ &nbsp;QUICK ACTIONS</h2>
+<section class="quick-actions-grid">
+    <a href="{{ url_for('water_tracker') }}" class="quick-action qa-water">💧 &nbsp;Log Water</a>
+    <a href="{{ url_for('sleep_tracker') }}" class="quick-action qa-sleep">☾ &nbsp;Log Sleep</a>
+    <a href="{{ url_for('activity_tracker') }}" class="quick-action qa-activity">✦ &nbsp;Add Activity</a>
+    <a href="{{ url_for('food_journal') }}" class="quick-action qa-food">♧ &nbsp;Add Food</a>
+    <a href="{{ url_for('medicine') }}" class="quick-action qa-medicine">＋ &nbsp;Add Medicine</a>
+    <a href="{{ url_for('health_reports') }}" class="quick-action qa-reports">▥ &nbsp;View Reports</a>
+</section>
+
+<!-- Three Lower Panels -->
+<section class="lower-grid">
+    <article class="panel">
+        <div class="panel-header">▥ &nbsp;YOUR TODAY'S SUMMARY</div>
+        <div class="summary-rows">
+            <div class="summary-row"><span>Water entries</span><strong>{{ water_entries }}</strong></div>
+            <div class="summary-row"><span>Sleep records</span><strong>{{ sleep_entries }}</strong></div>
+            <div class="summary-row"><span>Activity time</span><strong>{{ activity_minutes }} min</strong></div>
+            <div class="summary-row"><span>Food entries</span><strong>{{ food_count }}</strong></div>
+        </div>
+        <p class="panel-footnote">Your entries are private to your account.</p>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header panel-header-muted">＋ &nbsp;MEDICINE REMINDERS</div>
+        <div class="medicine-panel-body">
+            <div class="medicine-emoji">💊</div>
+            <div class="medicine-count">{{ medicine_count }} saved reminder(s)</div>
+            <div class="medicine-desc">Manage the reminders you have entered.</div>
+            <a href="{{ url_for('medicine') }}" class="btn btn-primary btn-full btn-sm">Open Medicine Reminders &nbsp;→</a>
+        </div>
+    </article>
+
+    <article class="panel panel-sage">
+        <div class="panel-header">✦ &nbsp;A LITTLE REMINDER</div>
+        <div class="inspiration-body">
+            <h3>Small steps make a difference.</h3>
+            <p>Keep your records updated, take breaks, and make time for the things that help you feel well.</p>
+            <img class="inspiration-photo" src="{{ url_for('media_asset', filename='wellness_bottom.png') }}" alt="Open wellness journal and sunlit green plant">
+        </div>
+    </article>
+</section>
+
+<!-- Daily Step Counter & Walking Animation -->
+<section class="step-panel">
+    <div class="step-panel-left">
+        <div class="step-kicker">👟 &nbsp;DAILY STEP COUNTER</div>
+        <div class="step-count" id="stepValue">{{ "{:,}".format(today_steps) }}</div>
+        <div class="step-caption">steps recorded today</div>
+        <div class="step-controls">
+            <input type="number" id="stepAddInput" min="1" max="100000" placeholder="Steps to add">
+            <button type="button" class="btn btn-primary" id="stepAddBtn">＋ Add Steps</button>
+            <button type="button" class="btn btn-soft" id="stepPlus500Btn">+500</button>
+        </div>
+    </div>
+    <div class="walker-box">
+        <canvas id="walkerCanvas"></canvas>
+    </div>
+</section>
+{% endblock %}

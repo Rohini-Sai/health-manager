@@ -1,0 +1,51 @@
+{% extends "auth_base.html" %}
+{% block title %}Create Account — Wellnest{% endblock %}
+{% block tagline %}START WITH A FEW SIMPLE DETAILS{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <div class="auth-band auth-band-compact">
+        <p class="auth-band-title">🌿 &nbsp;YOUR WELLNESS JOURNEY</p>
+    </div>
+
+    <div class="auth-card-body">
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">Your personal space for everyday wellness records.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">
+                            <span>{{ message }}</span>
+                            <button type="button" class="flash-close" aria-label="Close">×</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('register') }}" class="auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="field">
+                <label for="full_name">Full Name</label>
+                <input id="full_name" name="full_name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="Choose a username" autocomplete="username" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">CREATE ACCOUNT &nbsp;→</button>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary btn-full">← &nbsp;Back to sign in</a>
+        </form>
+    </div>
+</section>
+{% endblock %}
